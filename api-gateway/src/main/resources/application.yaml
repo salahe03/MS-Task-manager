@@ -74,8 +74,6 @@ logging:
     org.springframework.cloud.gateway: DEBUG
     reactor.netty: DEBUG
 jwt:
-  secret: REMOVED_SECRET
-  jwt:
-  secret: REMOVED_SECRET
-  expiration: 86400000  # 24 hours in milliseconds
+  secret: ${JWT_SECRET}
+
 

@@ -4,8 +4,8 @@ spring:
   
   datasource:
     url: jdbc:mysql://localhost:3306/user_db?createDatabaseIfNotExist=true
-    username: root
-    password: salahe
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
   
   jpa: 
@@ -21,5 +21,5 @@ server:
   port: 8081
 
 jwt:
-  secret: REMOVED_SECRET
-  expiration: 86400000  # 24 hours in milliseconds
+  secret: ${JWT_SECRET}
+  expiration: ${JWT_EXPIRATION} 
