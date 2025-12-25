@@ -1,3 +1,81 @@
+server:
+  port: 8080
+
 spring:
   application:
     name: api-gateway
+  
+  cloud:
+    gateway:
+      routes:
+        # User Service Routes
+        - id: user-service-auth
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - RewritePath=/api/auth/(?<segment>.*), /api/auth/$\{segment}
+        
+        - id: user-service-users
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/users/**
+          filters:
+            - RewritePath=/api/users/(?<segment>.*), /api/users/$\{segment}
+            - AddRequestHeader=X-Gateway, api-gateway
+        
+        # Task Service Routes
+        - id: task-service-boards
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/boards/**
+          filters:
+            - RewritePath=/api/boards/(?<segment>.*), /api/boards/$\{segment}
+            - AddRequestHeader=X-Gateway, api-gateway
+        
+        - id: task-service-tasks
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/tasks/**
+          filters:
+            - RewritePath=/api/tasks/(?<segment>.*), /api/tasks/$\{segment}
+            - AddRequestHeader=X-Gateway, api-gateway
+        
+        # Notification Service Routes
+        - id: notification-service
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/notifications/**
+          filters:
+            - RewritePath=/api/notifications/(?<segment>.*), /api/notifications/$\{segment}
+            - AddRequestHeader=X-Gateway, api-gateway
+      
+      # Global CORS Configuration
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:3000"
+              - "http://localhost:5173"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - PATCH
+              - OPTIONS
+            allowedHeaders:
+              - "*"
+            allowCredentials: true
+            maxAge: 3600
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    reactor.netty: DEBUG
+jwt:
+  secret: REMOVED_SECRET
+  jwt:
+  secret: REMOVED_SECRET
+  expiration: 86400000  # 24 hours in milliseconds
+
