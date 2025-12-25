@@ -48,3 +48,5 @@ target/
 
 # Logs
 *.log
+secrets.txt
+.git.bfg-report/
